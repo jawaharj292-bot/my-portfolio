@@ -1,0 +1,42 @@
+|-- .gitattributes
+|-- .gitignore
+|-- .mvn
+    |-- wrapper
+        |-- maven-wrapper.properties
+|-- mvnw
+|-- mvnw.cmd
+|-- pom.xml
+|-- src
+    |-- main
+        |-- java
+            |-- com
+                |-- example
+                    |-- demo
+                        |-- controller
+                            |-- ContactController.java
+                        |-- DemoApplication.java
+                        |-- dto
+                            |-- ContactRequest.java
+                        |-- model
+                            |-- ContactMessage.java
+                        |-- repository
+                            |-- ContactMessageRepository.java
+        |-- resources
+            |-- application.properties
+            |-- static
+                |-- css
+                    |-- style.css
+                |-- images
+                    |-- project-placeholder-1.svg
+                    |-- project-placeholder-2.svg
+                    |-- project-placeholder-3.svg
+                |-- index.html
+                |-- js
+                    |-- script.js
+            |-- templates
+    |-- test
+        |-- java
+            |-- com
+                |-- example
+                    |-- demo
+                        |-- DemoApplicationTests.java

@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of Jawahar S, MCA student and Aspiring Full Stack Developer specializing in Java, Spring Boot, MySQL, and modern web development." />
+  <meta name="theme-color" content="#070911" />
+  <title>Jawahar S — Aspiring Full Stack Developer</title>
+
+  <!-- Inline SVG favicon so browsers never log a 404 for /favicon.ico -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238b5cf6'/%3E%3Cstop offset='100%25' stop-color='%233b82f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1021'/%3E%3Cpath d='M22 20L10 32l12 12M42 20l12 12-12 12M36 16L28 48' stroke='url(%23g)' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts with graceful system fallbacks if offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet (relative path for Spring Boot static serving) -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Ambient background lighting -->
+  <div class="bg-effects" aria-hidden="true">
+    <div class="bg-orb bg-orb--purple"></div>
+    <div class="bg-orb bg-orb--blue"></div>
+    <div class="bg-orb bg-orb--cyan"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Skip link for keyboard accessibility -->
+  <a class="skip-link" href="#home">Skip to main content</a>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container" aria-label="Primary navigation">
+      <!-- EDIT: Replace brand text with your name or initials -->
+      <a href="#home" class="nav__brand" aria-label="Go to Home section">
+        <span class="nav__brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="nav__brand-text"><span>Jawahar</span></span>
+      </a>
+
+      <button
+        type="button"
+        class="nav__toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#home" class="nav__link is-active">Home</a></li>
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#education" class="nav__link">Education</a></li>
+        <li><a href="#contact" class="nav__link nav__link--cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== HOME / HERO ==================== -->
+    <section class="hero section" id="home" aria-labelledby="heroTitle">
+      <div class="container hero__layout">
+        <div class="hero__content reveal">
+          <div class="status-pill">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <!-- EDIT: Update availability text anytime -->
+            <span>MCA Student &bull; Open to Opportunities</span>
+          </div>
+
+          <p class="hero__eyebrow">Hello, I&rsquo;m</p>
+
+          <h1 class="hero__title" id="heroTitle">
+            <span class="gradient-text">Jawahar S</span>
+          </h1>
+
+          <h2 class="hero__subtitle">Aspiring Full Stack Developer</h2>
+
+          <p class="hero__description">
+            An MCA student with a B.Sc Computer Science background, passionate about
+            crafting clean, reliable, and responsive web applications using Java,
+            Spring Boot, MySQL, and modern frontend technologies.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#projects" class="btn btn--primary">
+              <span>View My Projects</span>
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m13 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn--secondary">
+              <span>Contact Me</span>
+            </a>
+          </div>
+
+          <div class="hero__meta" aria-label="Quick profile links">
+            <a href="https://github.com/jawaharj292-bot" target="_blank" rel="noopener noreferrer" class="meta-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.96 10.96 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://linkedin.com/in/jawahar-s-6803ab377" target="_blank" rel="noopener noreferrer" class="meta-link">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.34 10.17H5.67V18h2.67v-7.83ZM7 6.08a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1ZM18.33 13.5c0-2.41-1.29-3.53-3.01-3.53-1.39 0-2.01.76-2.36 1.3v-1.1h-2.66c.04.73 0 7.83 0 7.83h2.66v-4.37c0-.23.02-.47.09-.63.19-.47.62-.95 1.35-.95.95 0 1.33.72 1.33 1.78V18h2.6v-4.5Z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="mailto:jawaharj292@gmail.com" class="meta-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-10 6L2 7"></path>
+              </svg>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Decorative developer profile card -->
+        <div class="hero__visual reveal reveal--delay-1" aria-label="Developer profile summary card">
+          <div class="code-card">
+            <div class="code-card__header">
+              <div class="code-card__dots" aria-hidden="true">
+                <span class="dot dot--red"></span>
+                <span class="dot dot--amber"></span>
+                <span class="dot dot--green"></span>
+              </div>
+              <span class="code-card__filename">DeveloperProfile.java</span>
+              <span class="code-card__badge">Spring Boot</span>
+            </div>
+            <pre class="code-card__body"><code><span class="tok-kw">public class</span> <span class="tok-cls">Developer</span> {
+
+  <span class="tok-kw">final</span> String <span class="tok-prop">name</span> = <span class="tok-str">"Jawahar"</span>;
+  <span class="tok-kw">final</span> String <span class="tok-prop">role</span> = <span class="tok-str">"Aspiring Full Stack Developer"</span>;
+  <span class="tok-kw">final</span> String <span class="tok-prop">currentDegree</span> = <span class="tok-str">"MCA (Pursuing)"</span>;
+  <span class="tok-kw">final</span> String <span class="tok-prop">undergraduate</span> = <span class="tok-str">"B.Sc Computer Science"</span>;
+
+  <span class="tok-kw">final</span> String[] <span class="tok-prop">coreStack</span> = {
+    <span class="tok-str">"Java"</span>, <span class="tok-str">"Spring Boot"</span>, <span class="tok-str">"MySQL"</span>,
+    <span class="tok-str">"HTML"</span>, <span class="tok-str">"CSS"</span>, <span class="tok-str">"JavaScript"</span>
+  };
+
+  <span class="tok-kw">public</span> String <span class="tok-fn">focus</span>() {
+    <span class="tok-kw">return</span> <span class="tok-str">"Clean code &amp; continuous learning"</span>;
+  }
+}</code></pre>
+            <div class="code-card__footer">
+              <span class="code-card__tag">JDK &bull; Maven &bull; Spring Web</span>
+              <span class="code-card__pulse">
+                <span class="status-pill__dot" aria-hidden="true"></span>
+                Ready to build
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About Me section">
+        <span class="scroll-cue__mouse" aria-hidden="true">
+          <span class="scroll-cue__wheel"></span>
+        </span>
+        <span class="scroll-cue__label">Scroll</span>
+      </a>
+    </section>
+
+    <!-- ==================== ABOUT ME ==================== -->
+    <section class="section" id="about" aria-labelledby="aboutHeading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">01 &mdash; Introduction</span>
+          <h2 class="section-title" id="aboutHeading">About <span class="gradient-text">Me</span></h2>
+          <p class="section-lead">
+            Building a strong foundation in computer science and modern full-stack engineering.
+          </p>
+        </header>
+
+        <div class="about__grid">
+          <!-- EDIT: Customize this biography to match your story and goals -->
+          <div class="about__bio glass-card reveal">
+            <h3 class="about__bio-title">Passionate about turning ideas into dependable software.</h3>
+            <p>
+              I am currently pursuing my <strong>Master of Computer Applications (MCA)</strong>,
+              building upon my undergraduate degree in <strong>B.Sc Computer Science</strong>.
+              My academic journey has given me a solid grounding in programming fundamentals,
+              object-oriented design, database concepts, and web development.
+            </p>
+            <p>
+              I have a strong interest in <strong>software development and technology</strong>,
+              especially designing structured backend services with Java and Spring Boot alongside
+              clean, accessible, and responsive user interfaces using HTML, CSS, and JavaScript.
+            </p>
+            <p>
+              I enjoy learning new tools, writing maintainable code, and improving through
+              hands-on practice as I grow into a well-rounded full-stack developer.
+            </p>
+          </div>
+
+          <div class="about__highlights">
+            <article class="info-card glass-card reveal reveal--delay-1">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="info-card__label">Postgraduate</p>
+                <h3 class="info-card__value">MCA &mdash; Currently Pursuing</h3>
+              </div>
+            </article>
+
+            <article class="info-card glass-card reveal reveal--delay-2">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="info-card__label">Undergraduate</p>
+                <h3 class="info-card__value">B.Sc Computer Science</h3>
+              </div>
+            </article>
+
+            <article class="info-card glass-card reveal reveal--delay-3">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <p class="info-card__label">Primary Focus</p>
+                <h3 class="info-card__value">Full Stack Web Development</h3>
+              </div>
+            </article>
+
+            <article class="info-card glass-card reveal reveal--delay-3">
+              <div class="info-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <path d="M7 10h10M7 14h6"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="info-card__label">Location</p>
+                <!-- EDIT: Replace with your city / country -->
+                <h3 class="info-card__value">[Your City, Country]</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TECHNICAL SKILLS ==================== -->
+    <section class="section" id="skills" aria-labelledby="skillsHeading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">02 &mdash; Toolkit</span>
+          <h2 class="section-title" id="skillsHeading">Technical <span class="gradient-text">Skills</span></h2>
+          <p class="section-lead">
+            Languages, frameworks, databases, and tools I work with and continue to deepen.
+          </p>
+        </header>
+
+        <!-- Interactive category filter -->
+        <div class="filter-bar reveal" role="group" aria-label="Filter skills by category">
+          <button type="button" class="filter-btn is-active" data-filter="all">All Skills</button>
+          <button type="button" class="filter-btn" data-filter="backend">Languages &amp; Backend</button>
+          <button type="button" class="filter-btn" data-filter="frontend">Frontend</button>
+          <button type="button" class="filter-btn" data-filter="tools">Database &amp; Tools</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Java -->
+          <article class="skill-card glass-card reveal" data-category="backend">
+            <div class="skill-card__top">
+              <div class="skill-card__icon skill-card__icon--purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 8h1a4 4 0 0 1 0 8h-1"></path>
+                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"></path>
+                  <path d="M6 2v3M10 2v3M14 2v3"></path>
+                </svg>
+              </div>
+              <span class="skill-card__category">Language</span>
+            </div>
+            <h3 class="skill-card__name">Java</h3>
+            <p class="skill-card__desc">Object-oriented programming, core collections, exception handling, and backend development.</p>
+          </article>
+
+          <!-- C++ -->
+          <article class="skill-card glass-card reveal reveal--delay-1" data-category="backend">
+            <div class="skill-card__top">
+              <div class="skill-card__icon skill-card__icon--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2 3 7v10l9 5 9-5V7l-9-5z"></path>
+                  <path d="M10.5 14.5a2.5 2.5 0 1 1 0-5"></path>
+                  <path d="M15 10.5v3M13.5 12h3"></path>
+                </svg>
+              </div>
+              <span class="skill-card__category">Language</span>
+            </div>
+            <h3 class="skill-card__name">C++</h3>
+            <p class="skill-card__desc">Structured problem solving, data structures, algorithms, and object-oriented concepts.</p>
+          </article>
+
+          <!-- HTML -->
+          <article class="skill-card glass-card reveal reveal--delay-2" data-category="frontend">
+            <div class="skill-card__top">
+              <div class="skill-card__icon skill-card__icon--violet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                  <polyline points="16 6 22 12 16 18"></polyline>
+                  <line x1="14" y1="4" x2="10" y2="20"></line>
+                </svg>
+              </div>
+              <span class="skill-card__category">Frontend</span>
+            </div>
+            <h3 class="skill-card__name">HTML</h3>
+            <p class="skill-card__desc">Semantic HTML5 markup, accessible document structure, forms, and clean page layouts.</p>
+          </article>
+
+          <!-- CSS -->
+          <article class="skill-card glass-card reveal reveal--delay-3" data-category="frontend">
+            <div class="skill-card__top">
+              <div class="skill-card__icon skill-card__icon--cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                  <path d="M3 9h18M9 21V9"></path>
+                </svg>
+              </div>
+              <span class="skill-card__category">Frontend</span>
+            </div>
+            <h3 class="skill-card__name">CSS</h3>
+            <p class="skill-card__desc">Modern CSS3 styling, Flexbox, Grid, custom properties, transitions, and responsive design.</p>
+          </article>
+
+          <!-- JavaScript -->
+          <article class="skill-card glass-card reveal" data-category="frontend">
+            <div class="skill-card__top">
+              <div class="skill-card__icon skill-card__icon--blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <span class="skill-card__category">Frontend</span>
+            </div>
+            <h3 class="skill-card__name">JavaScript</h3>
+            <p class="skill-card__desc">DOM manipulation, interactive UI state, client-side validation, and Fetch API integration.</p>
+          </article>
+
+          <!-- Spring Boot -->
+          <article class="skill-card glass-card reveal reveal--delay-1" data-category="backend">
+            <div class="skill-card__top">
+              <div class="skill-card__icon skill-card__icon--purple" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <span class="skill-card__category">Backend</span>
+            </div>
+            <h3 class="skill-card__name">Spring Boot</h3>
+            <p class="skill-card__desc">RESTful web services, request validation, layered architecture, and Spring Data JPA.</p>
+          </article>
+
+          <!-- MySQL -->
+          <article class="skill-card glass-card reveal reveal--delay-2" data-category="tools">
+            <div class="skill-card__top">
+              <div class="skill-card__icon skill-card__icon--cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+                </svg>
+              </div>
+              <span class="skill-card__category">Database</span>
+            </div>
+            <h3 class="skill-card__name">MySQL</h3>
+            <p class="skill-card__desc">Relational schema design, SQL queries, joins, constraints, and persistence integration.</p>
+          </article>
+
+          <!-- Git and GitHub -->
+          <article class="skill-card glass-card reveal reveal--delay-3" data-category="tools">
+            <div class="skill-card__top">
+              <div class="skill-card__icon skill-card__icon--violet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="18" cy="18" r="3"></circle>
+                  <circle cx="6" cy="6" r="3"></circle>
+                  <path d="M6 21V9a9 9 0 0 0 9 9"></path>
+                </svg>
+              </div>
+              <span class="skill-card__category">Version Control</span>
+            </div>
+            <h3 class="skill-card__name">Git and GitHub</h3>
+            <p class="skill-card__desc">Branching, commits, pull requests, repository management, and collaborative workflows.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS ==================== -->
+    <section class="section" id="projects" aria-labelledby="projectsHeading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">03 &mdash; Showcase</span>
+          <h2 class="section-title" id="projectsHeading">Featured <span class="gradient-text">Projects</span></h2>
+          <p class="section-lead">
+            Selected full-stack projects from my GitHub repositories, highlighting practical web development and problem solving.
+          </p>
+        </header>
+
+        <div class="projects-grid">
+          <!-- Project 01: Bookstore -->
+          <article class="project-card glass-card reveal">
+            <div class="project-card__media">
+              <img src="images/bookstore-preview.svg" alt="Bookstore Management System project illustration" loading="lazy" />
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__index">Project 01 &bull; Full-Stack Web App</span>
+              <h3 class="project-card__title">Bookstore</h3>
+              <p class="project-card__desc">
+                A full-stack online bookstore web application featuring user registration and login, book browsing, search, category filtering, sorting, shopping cart, and order checkout, along with an admin dashboard for managing books, categories, orders, discounts, new arrivals, and database backups.
+              </p>
+              <ul class="tech-tags" aria-label="Technologies used in Bookstore">
+                <li>PHP</li>
+                <li>MySQL</li>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>Bootstrap 5</li>
+              </ul>
+              <div class="project-card__links">
+                <a href="https://github.com/jawaharj292-bot/bookstore" target="_blank" rel="noopener noreferrer" class="project-link project-link--accent">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.96 10.96 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                  </svg>
+                  <span>View on GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02: VeriJob AI -->
+          <article class="project-card glass-card reveal reveal--delay-1">
+            <div class="project-card__media">
+              <img src="images/verijob-ai-preview.svg" alt="VeriJob AI project illustration" loading="lazy" />
+            </div>
+            <div class="project-card__body">
+              <span class="project-card__index">Project 02 &bull; AI &amp; Cybersecurity Platform</span>
+              <h3 class="project-card__title">VeriJob AI</h3>
+              <p class="project-card__desc">
+                An AI-powered fake job detection and recruitment intelligence platform built to help job seekers evaluate suspicious listings using TF-IDF + Logistic Regression text analysis with rule-based red-flag checks, EasyOCR screenshot text extraction, SSRF-safe URL inspection, an explainable 0&ndash;100 risk score dashboard, and moderated community reporting.
+              </p>
+              <ul class="tech-tags" aria-label="Technologies used in VeriJob AI">
+                <li>Python</li>
+                <li>Flask</li>
+                <li>SQLAlchemy</li>
+                <li>MySQL</li>
+                <li>Scikit-learn</li>
+                <li>EasyOCR</li>
+                <li>Chart.js</li>
+              </ul>
+              <div class="project-card__links">
+                <a href="https://github.com/jawaharj292-bot/verifyjob" target="_blank" rel="noopener noreferrer" class="project-link project-link--accent">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.96 10.96 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                  </svg>
+                  <span>View on GitHub</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATION ==================== -->
+    <section class="section" id="education" aria-labelledby="educationHeading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">04 &mdash; Academic Background</span>
+          <h2 class="section-title" id="educationHeading">My <span class="gradient-text">Education</span></h2>
+          <p class="section-lead">
+            The academic foundation supporting my journey into full-stack software development.
+          </p>
+        </header>
+
+        <div class="timeline">
+          <!-- EDIT: Update university name and timeline -->
+          <article class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card glass-card">
+              <div class="timeline__top">
+                <span class="timeline__status timeline__status--active">Currently Pursuing</span>
+                <span class="timeline__period">[Start Year &ndash; Present]</span>
+              </div>
+              <h3 class="timeline__degree">Master of Computer Applications (MCA)</h3>
+              <p class="timeline__institution">[Your University / College Name]</p>
+              <p class="timeline__desc">
+                Advancing skills in software engineering, database management systems, web technologies,
+                Java &amp; Spring Boot development, and practical application design.
+              </p>
+            </div>
+          </article>
+
+          <!-- EDIT: Update college name and graduation years -->
+          <article class="timeline__item reveal reveal--delay-1">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card glass-card">
+              <div class="timeline__top">
+                <span class="timeline__status">Undergraduate Degree</span>
+                <span class="timeline__period">[Start Year &ndash; Graduation Year]</span>
+              </div>
+              <h3 class="timeline__degree">B.Sc Computer Science</h3>
+              <p class="timeline__institution">[Your College / University Name]</p>
+              <p class="timeline__desc">
+                Built core fundamentals in computer science, programming with C++ and Java,
+                data structures, relational databases, and web development basics.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section class="section" id="contact" aria-labelledby="contactHeading">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-kicker">05 &mdash; Connect</span>
+          <h2 class="section-title" id="contactHeading">Get In <span class="gradient-text">Touch</span></h2>
+          <p class="section-lead">
+            Have an opportunity, collaboration idea, or question? Feel free to reach out.
+          </p>
+        </header>
+
+        <div class="contact__grid">
+          <!-- Contact Details -->
+          <div class="contact__info reveal">
+            <h3 class="contact__info-title">Let&rsquo;s build something meaningful together.</h3>
+            <p class="contact__info-text">
+              I&rsquo;m currently focused on my MCA studies and actively strengthening my full-stack
+              skills. Feel free to reach out directly via email or connect with me on LinkedIn and GitHub.
+            </p>
+
+            <div class="contact-actions">
+              <a href="mailto:jawaharj292@gmail.com" class="btn btn--primary">
+                <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-10 6L2 7"></path>
+                </svg>
+                <span>Email Me</span>
+              </a>
+              <a href="https://linkedin.com/in/jawahar-s-6803ab377" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+                <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.34 10.17H5.67V18h2.67v-7.83ZM7 6.08a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1ZM18.33 13.5c0-2.41-1.29-3.53-3.01-3.53-1.39 0-2.01.76-2.36 1.3v-1.1h-2.66c.04.73 0 7.83 0 7.83h2.66v-4.37c0-.23.02-.47.09-.63.19-.47.62-.95 1.35-.95.95 0 1.33.72 1.33 1.78V18h2.6v-4.5Z"/>
+                </svg>
+                <span>Connect on LinkedIn</span>
+              </a>
+            </div>
+
+            <div class="contact-cards">
+              <a href="mailto:jawaharj292@gmail.com" class="contact-card glass-card">
+                <div class="contact-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-10 6L2 7"></path>
+                  </svg>
+                </div>
+                <div class="contact-card__content">
+                  <span class="contact-card__label">Email</span>
+                  <span class="contact-card__value">jawaharj292@gmail.com</span>
+                </div>
+                <svg class="contact-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+
+              <a href="https://github.com/jawaharj292-bot" target="_blank" rel="noopener noreferrer" class="contact-card glass-card">
+                <div class="contact-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.96 10.96 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                  </svg>
+                </div>
+                <div class="contact-card__content">
+                  <span class="contact-card__label">GitHub</span>
+                  <span class="contact-card__value">github.com/jawaharj292-bot</span>
+                </div>
+                <svg class="contact-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+
+              <a href="https://linkedin.com/in/jawahar-s-6803ab377" target="_blank" rel="noopener noreferrer" class="contact-card glass-card">
+                <div class="contact-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.34 10.17H5.67V18h2.67v-7.83ZM7 6.08a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1ZM18.33 13.5c0-2.41-1.29-3.53-3.01-3.53-1.39 0-2.01.76-2.36 1.3v-1.1h-2.66c.04.73 0 7.83 0 7.83h2.66v-4.37c0-.23.02-.47.09-.63.19-.47.62-.95 1.35-.95.95 0 1.33.72 1.33 1.78V18h2.6v-4.5Z"/>
+                  </svg>
+                </div>
+                <div class="contact-card__content">
+                  <span class="contact-card__label">LinkedIn</span>
+                  <span class="contact-card__value">linkedin.com/in/jawahar-s-6803ab377</span>
+                </div>
+                <svg class="contact-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact Form opening visitor's default email app via mailto -->
+          <div class="contact-form-wrap glass-card reveal reveal--delay-1">
+            <form class="contact-form" id="contactForm" action="mailto:jawaharj292@gmail.com" method="get" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactName">Full Name <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="contactName"
+                    name="name"
+                    placeholder="Enter your name"
+                    autocomplete="name"
+                    maxlength="100"
+                    required
+                    aria-describedby="nameError"
+                  />
+                  <p class="form-error" id="nameError" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactEmail">Email Address <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="email"
+                    id="contactEmail"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    maxlength="150"
+                    required
+                    aria-describedby="emailError"
+                  />
+                  <p class="form-error" id="emailError" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contactSubject">Subject <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="contactSubject"
+                  name="subject"
+                  placeholder="What is this regarding?"
+                  maxlength="150"
+                  required
+                  aria-describedby="subjectError"
+                />
+                <p class="form-error" id="subjectError" role="alert"></p>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="contactMessage">Message <span class="req" aria-hidden="true">*</span></label>
+                  <span class="char-count" id="messageCount" aria-live="polite">0 / 2000</span>
+                </div>
+                <textarea
+                  id="contactMessage"
+                  name="message"
+                  rows="5"
+                  placeholder="Write your message here..."
+                  maxlength="2000"
+                  required
+                  aria-describedby="messageError"
+                ></textarea>
+                <p class="form-error" id="messageError" role="alert"></p>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--full" id="submitBtn">
+                <span class="btn__label">Send Message</span>
+                <span class="btn__spinner" aria-hidden="true"></span>
+                <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+
+              <p class="form-disclaimer">
+                Clicking <strong>Send Message</strong> validates your inputs and opens your default
+                email application with a prefilled draft addressed to
+                <code>jawaharj292@gmail.com</code>. Emails are not sent automatically &mdash; please
+                review and click send in your email app.
+              </p>
+
+              <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#home" class="nav__brand">
+          <span class="nav__brand-mark" aria-hidden="true">&lt;/&gt;</span>
+          <span class="nav__brand-text"><span>Jawahar</span></span>
+        </a>
+        <p class="footer__copy">&copy; <span id="currentYear">2026</span> Jawahar S. Built with HTML, CSS, JavaScript &amp; Spring Boot.</p>
+        <div class="footer__contact" aria-label="Direct contact links">
+          <a href="mailto:jawaharj292@gmail.com">jawaharj292@gmail.com</a>
+          <span aria-hidden="true">&bull;</span>
+          <a href="https://linkedin.com/in/jawahar-s-6803ab377" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <span aria-hidden="true">&bull;</span>
+          <a href="https://github.com/jawaharj292-bot" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <ul class="footer__links" aria-label="Footer navigation">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6"></path>
+    </svg>
+  </button>
+
+  <!-- JavaScript (relative path for Spring Boot static serving) -->
+  <script src="js/script.js" defer></script>
+</body>
+</html>

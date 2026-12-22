@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-label="VeriJob AI project artwork">
+  <defs>
+    <linearGradient id="vj-bg" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#070c1c"/>
+      <stop offset="52%" stop-color="#111838"/>
+      <stop offset="100%" stop-color="#091529"/>
+    </linearGradient>
+    <radialGradient id="vj-glow1" cx="72%" cy="24%" r="55%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vj-glow2" cx="22%" cy="76%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vj-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="vj-shield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#4f46e5" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.78"/>
+    </linearGradient>
+    <pattern id="vj-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.25" fill="#94a3b8" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="460" fill="url(#vj-bg)"/>
+  <rect width="800" height="460" fill="url(#vj-dots)"/>
+  <rect width="800" height="460" fill="url(#vj-glow1)"/>
+  <rect width="800" height="460" fill="url(#vj-glow2)"/>
+
+  <!-- Soft geometric frame -->
+  <rect x="64" y="54" width="672" height="352" rx="26" fill="#0b1226" fill-opacity="0.6" stroke="url(#vj-accent)" stroke-opacity="0.3" stroke-width="1.5"/>
+
+  <!-- Verification Shield + AI Nodes -->
+  <g transform="translate(400 198)">
+    <!-- Outer radar rings -->
+    <circle cx="0" cy="0" r="126" fill="none" stroke="url(#vj-accent)" stroke-opacity="0.14" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="98" fill="#101836" fill-opacity="0.7" stroke="url(#vj-accent)" stroke-opacity="0.26" stroke-width="1.5" stroke-dasharray="5 7"/>
+
+    <!-- Connected network lines & nodes -->
+    <g stroke="url(#vj-accent)" stroke-opacity="0.48" stroke-width="1.6">
+      <line x1="-185" y1="-34" x2="-96" y2="-16"/>
+      <line x1="-168" y1="36" x2="-92" y2="24"/>
+      <line x1="96" y1="-22" x2="184" y2="-40"/>
+      <line x1="92" y1="22" x2="170" y2="42"/>
+    </g>
+
+    <g fill="#0f172a" stroke-width="2">
+      <circle cx="-185" cy="-34" r="11" stroke="#a78bfa"/>
+      <circle cx="-185" cy="-34" r="3.5" fill="#c4b5fd" stroke="none"/>
+      <circle cx="-168" cy="36" r="9" stroke="#38bdf8"/>
+      <circle cx="-168" cy="36" r="3" fill="#7dd3fc" stroke="none"/>
+      <circle cx="184" cy="-40" r="11" stroke="#60a5fa"/>
+      <circle cx="184" cy="-40" r="3.5" fill="#93c5fd" stroke="none"/>
+      <circle cx="170" cy="42" r="9" stroke="#a78bfa"/>
+      <circle cx="170" cy="42" r="3" fill="#c4b5fd" stroke="none"/>
+    </g>
+
+    <!-- Central Shield -->
+    <path d="M 0 -64 L 54 -42 L 54 6 C 54 39, 31 61, 0 74 C -31 61, -54 39, -54 6 L -54 -42 Z"
+          fill="url(#vj-shield)" stroke="#e0e7ff" stroke-opacity="0.6" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Inner shield line -->
+    <path d="M 0 -50 L 42 -32 L 42 5 C 42 31, 24 49, 0 60 C -24 49, -42 31, -42 5 L -42 -32 Z"
+          fill="#0b1024" fill-opacity="0.32" stroke="#bae6fd" stroke-opacity="0.3" stroke-width="1.2" stroke-linejoin="round"/>
+    <!-- Checkmark -->
+    <path d="M -21 5 L -6 20 L 23 -11" fill="none" stroke="#f8fafc" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Title badge -->
+  <text x="400" y="346" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="0.5">VeriJob AI</text>
+  <text x="400" y="374" text-anchor="middle" fill="#7dd3fc" font-family="Consolas, monospace" font-size="13" letter-spacing="1.6">PYTHON &bull; FLASK &bull; SCIKIT-LEARN &bull; EASYOCR &bull; MYSQL</text>
+</svg>

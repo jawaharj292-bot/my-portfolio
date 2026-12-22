@@ -1,0 +1,10 @@
+package com.example.demo.repository;
+
+import com.example.demo.model.ContactMessage;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+/**
+ * Spring Data repository for persisting portfolio contact form submissions.
+ */
+public interface ContactMessageRepository extends JpaRepository<ContactMessage, Long> {
+}
