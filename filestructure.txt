@@ -31,7 +31,9 @@
                         |-- style.css
                     |-- images
                         |-- bookstore-preview.svg
+                        |-- bookstore-screenshot.jpg
                         |-- verijob-ai-preview.svg
+                        |-- verijob-ai-screenshot.jpg
                     |-- index.html
                     |-- js
                         |-- script.js
@@ -42,3 +44,4 @@
                     |-- example
                         |-- demo
                             |-- DemoApplicationTests.java
+|-- README.md
