@@ -30,6 +30,9 @@
                     |-- css
                         |-- style.css
                     |-- images
+                        |-- agrisense-assistant.png
+                        |-- agrisense-dashboard.png
+                        |-- agrisense-weather.png
                         |-- bookstore-preview.svg
                         |-- bookstore-screenshot.jpg
                         |-- verijob-ai-preview.svg

@@ -156,6 +156,54 @@
     });
   });
 
+  // ---------- Project Screenshot Carousels ----------
+  const carousels = Array.from(document.querySelectorAll("[data-carousel]"));
+
+  carousels.forEach((carousel) => {
+    const slides = Array.from(carousel.querySelectorAll(".carousel-slide"));
+    const tabs = Array.from(carousel.querySelectorAll("[data-carousel-dot]"));
+    const prevBtn = carousel.querySelector("[data-carousel-prev]");
+    const nextBtn = carousel.querySelector("[data-carousel-next]");
+    if (slides.length <= 1) return;
+
+    let currentIndex = slides.findIndex((slide) =>
+      slide.classList.contains("is-active")
+    );
+    if (currentIndex < 0) currentIndex = 0;
+
+    const showSlide = (nextIndex) => {
+      currentIndex = (nextIndex + slides.length) % slides.length;
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle("is-active", idx === currentIndex);
+      });
+      tabs.forEach((tab, idx) => {
+        const isActive = idx === currentIndex;
+        tab.classList.toggle("is-active", isActive);
+        tab.setAttribute("aria-selected", String(isActive));
+      });
+    };
+
+    prevBtn?.addEventListener("click", () => showSlide(currentIndex - 1));
+    nextBtn?.addEventListener("click", () => showSlide(currentIndex + 1));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = Number(tab.getAttribute("data-carousel-dot"));
+        if (!Number.isNaN(target)) {
+          showSlide(target);
+        }
+      });
+    });
+
+    carousel.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        showSlide(currentIndex - 1);
+      } else if (event.key === "ArrowRight") {
+        showSlide(currentIndex + 1);
+      }
+    });
+  });
+
   // ---------- Contact Form Validation & Default Email App (mailto:) ----------
   const CONTACT_RECIPIENT = "jawaharj292@gmail.com";
   const contactForm = document.getElementById("contactForm");
